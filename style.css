@@ -1,0 +1,58 @@
+body {
+    font-family: 'Poppins', sans-serif;
+    /* Purple brand scheme background */
+    background:
+        radial-gradient(1200px 600px at 50% 30%, rgba(0,0,0,0.25), rgba(0,0,0,0) 60%),
+        linear-gradient(135deg, rgba(37, 0, 71, 0.95) 0%, rgba(97, 11, 160, 0.95) 40%, rgba(138, 17, 197, 0.95) 70%, rgba(74, 0, 120, 0.95) 100%),
+        url('assets/star-cineplex-purple.jpg') center/cover no-repeat fixed;
+    background-blend-mode: overlay, normal, multiply;
+    background-attachment: fixed, fixed, fixed;
+}
+@media (max-width: 640px) {
+    body {
+        background:
+            radial-gradient(900px 450px at 50% 25%, rgba(0,0,0,0.25), rgba(0,0,0,0) 60%),
+            linear-gradient(135deg, rgba(37, 0, 71, 0.95) 0%, rgba(97, 11, 160, 0.95) 40%, rgba(138, 17, 197, 0.95) 70%, rgba(74, 0, 120, 0.95) 100%),
+            url('assets/star-cineplex-purple.jpg') center/cover no-repeat fixed;
+        background-blend-mode: overlay, normal, multiply;
+        background-attachment: fixed, fixed, fixed;
+    }
+}
+.view-container {
+    display: none;
+}
+.active-view {
+    display: block;
+}
+.form-container, .auth-container, .submissions-container, .menu-container { 
+    background-color: rgba(255, 255, 255, 0.9); 
+    backdrop-filter: blur(10px); 
+    border: 1px solid rgba(255, 255, 255, 0.2); 
+    transition: all 0.3s ease; 
+}
+.form-container:hover, .auth-container:hover, .submissions-container:hover, .menu-container:hover { 
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15); 
+}
+.form-input, .form-select { transition: all 0.3s ease; border-color: #D1D5DB; }
+.form-input:focus, .form-select:focus { --tw-ring-color: #4f46e5; border-color: #4f46e5; box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2); }
+.form-checkbox, .form-radio { appearance: none; width: 1.25rem; height: 1.25rem; border: 2px solid #9CA3AF; border-radius: 0.25rem; display: inline-block; position: relative; cursor: pointer; transition: all 0.2s ease; }
+.form-radio { border-radius: 50%; }
+.form-checkbox:checked, .form-radio:checked { background-color: #4f46e5; border-color: #4f46e5; }
+.form-checkbox:checked::after { content: '\f00c'; font-family: 'Font Awesome 6 Free'; font-weight: 900; color: white; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: 0.8rem; }
+.form-radio:checked::after { content: ''; width: 0.65rem; height: 0.65rem; background-color: white; border-radius: 50%; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+.submit-button, .action-button { background: linear-gradient(90deg, #4f46e5, #818cf8); position: relative; overflow: hidden; }
+.submit-button .icon, .action-button .icon { transition: transform 0.3s ease; }
+.submit-button:hover .icon, .action-button:hover .icon { transform: translateX(4px); }
+.fade-in { animation: fadeIn 0.8s ease-out forwards; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+.form-input.is-invalid { border-color: #EF4444; }
+.form-input.is-invalid:focus { --tw-ring-color: #EF4444; border-color: #EF4444; box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2); }
+#confirmation-modal { transition: opacity 0.3s ease; }
+#confirmation-modal > div { transition: transform 0.3s ease, opacity 0.3s ease; }
+.toast {
+    transition: all 0.5s ease-in-out;
+    animation: toast-in 0.5s, toast-out 0.5s 4.5s;
+}
+@keyframes toast-in { from { transform: translateY(100%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@keyframes toast-out { from { transform: translateY(0); opacity: 1; } to { transform: translateY(100%); opacity: 0; } }
+
